@@ -27,10 +27,10 @@ const AppLayout = () => {
   return (
     <>
       <Helmet>
-        <title>Youssef Essam | Frontend-Focused Full Stack Developer</title>
+        <title>Youssef Essam | Full-Stack Engineer & AI Automation</title>
         <meta
           name="description"
-          content="Portfolio of Youssef Essam, a frontend-focused full stack developer building React, Laravel, WordPress, and Flutter projects from Alexandria, Egypt."
+          content="Portfolio of Youssef Essam, a Full-Stack Engineer building SaaS platforms with Laravel, React.js, and Next.js, and AI automation with n8n. Based in Alexandria, Egypt."
         />
         <meta name="theme-color" content="#071923" />
       </Helmet>
@@ -43,7 +43,7 @@ const AppLayout = () => {
         <ThemeToggle />
         <SocialSidebar />
         <main className="pb-28">
-          <Outlet />
+          <Outlet context={{ splashDone: !showSplash }} />
         </main>
         {/* <Footer /> */}
         <DockNav />

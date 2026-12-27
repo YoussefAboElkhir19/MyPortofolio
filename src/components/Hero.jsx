@@ -6,23 +6,25 @@ import {
   FaPaperPlane,
   FaWhatsapp,
 } from 'react-icons/fa';
-import { Link, useNavigate } from 'react-router-dom';
-import profilePhoto from '../assets/mee.jpeg';
+import { useNavigate, useOutletContext } from 'react-router-dom';
+import profilePhoto from '../assets/profile.jpg';
 import { profile } from '../data/portfolio';
+import PixelPortrait from './PixelPortrait';
 
 const socialLinks = [
-  { label: 'LinkedIn', href: profile.linkedIn, icon: FaLinkedin, tone: 'text-blue-400' },
-  { label: 'GitHub', href: profile.github, icon: FaGithub, tone: 'text-slate-300' },
-  { label: 'WhatsApp', href: profile.whatsapp, icon: FaWhatsapp, tone: 'text-emerald-400' },
+  { label: 'LinkedIn', href: profile.linkedIn, icon: FaLinkedin, tone: 'text-blue-600 dark:text-blue-400' },
+  { label: 'GitHub', href: profile.github, icon: FaGithub, tone: 'text-slate-600 dark:text-slate-300' },
+  { label: 'WhatsApp', href: profile.whatsapp, icon: FaWhatsapp, tone: 'text-emerald-600 dark:text-emerald-400' },
 ];
 
 const Hero = () => {
   const navigate = useNavigate();
+  const { splashDone } = useOutletContext();
 
   return (
-    <section className="relative isolate flex min-h-screen items-center overflow-hidden bg-[#071923] px-4 py-20 text-white sm:px-6 lg:px-8">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#082235] via-[#071923] to-[#06131c]" />
-      <div className="absolute -left-24 top-24 -z-10 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+    <section className="relative isolate flex min-h-screen items-center overflow-hidden bg-white dark:bg-[#071923] px-4 py-20 text-slate-900 dark:text-white sm:px-6 md:px-20">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-cyan-100 dark:from-[#082235] via-slate-50 dark:via-[#071923] to-white dark:to-[#06131c]" />
+      <div className="absolute -left-24 top-24 -z-10 h-72 w-72 rounded-full bg-cyan-100/70 dark:bg-cyan-400/10 blur-3xl" />
       <div className="absolute -right-16 bottom-16 -z-10 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -31,7 +33,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-5 rounded-full border border-cyan-300/20 bg-cyan-300/8 px-4 py-2 text-sm font-semibold text-cyan-200 shadow-lg shadow-cyan-950/20 backdrop-blur"
+            className="mb-5 rounded-full border border-cyan-700/20 dark:border-cyan-300/20 bg-white/80 dark:bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-800 dark:text-cyan-200 shadow-lg shadow-cyan-950/20 backdrop-blur"
           >
             Available for freelance projects
           </motion.p>
@@ -40,7 +42,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 34 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: 'easeOut', delay: 0.08 }}
-            className="font-poppins text-4xl font-bold leading-tight text-cyan-200 sm:text-6xl lg:text-7xl"
+            className="font-poppins text-4xl font-bold leading-tight text-cyan-800 dark:text-cyan-200 sm:text-6xl lg:text-7xl"
           >
             Hi All, I'm {profile.name}
           </motion.h1>
@@ -49,18 +51,19 @@ const Hero = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18 }}
-            className="mt-6 font-poppins text-2xl font-semibold text-cyan-500/80 sm:text-4xl"
+            className="mt-6 font-poppins text-2xl font-semibold text-cyan-700 dark:text-cyan-500/80 sm:text-4xl"
           >
             {profile.role}
+            <span className="mt-2 block text-xl text-teal-700 dark:text-teal-200/90 sm:text-3xl">& {profile.specialty}</span>
           </motion.h2>
 
           <motion.p
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.28 }}
-            className="mt-7 max-w-3xl text-base font-semibold leading-8 text-teal-100/65 sm:text-lg"
+            className="mt-7 max-w-3xl text-base font-semibold leading-8 text-slate-600 dark:text-teal-100/65 sm:text-lg"
           >
-            React(Next.js), Laravel , WordPress.
+            {profile.headline}
           </motion.p>
 
           <motion.div
@@ -73,24 +76,21 @@ const Hero = () => {
               onClick={() => navigate('/projects')}
               whileHover={{ y: -3, scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center gap-3 rounded-2xl border border-cyan-300/30 bg-cyan-400/10 px-7 py-4 text-sm font-bold text-cyan-100 shadow-lg shadow-cyan-950/20 backdrop-blur transition hover:bg-cyan-300 hover:text-[#071923]"
+              className="inline-flex items-center justify-center gap-3 rounded-2xl border border-cyan-700/25 dark:border-cyan-300/30 bg-cyan-100/70 dark:bg-cyan-400/10 px-7 py-4 text-sm font-bold text-cyan-800 dark:text-cyan-100 shadow-lg shadow-cyan-950/20 backdrop-blur transition hover:bg-cyan-700 dark:hover:bg-cyan-300 hover:text-white dark:hover:text-[#071923]"
             >
               View Projects <FaArrowRight />
             </motion.button>
 
-            <Link
-              to="https://drive.google.com/file/d/1aRyGq52QULs0VGuyZBLv976gmBizB2tK/view?usp=sharing"
+            <motion.a
+              href={profile.cv}
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ y: -3, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center justify-center gap-3 rounded-2xl bg-cyan-700 dark:bg-cyan-200 px-7 py-4 text-sm font-bold text-white dark:text-[#071923] shadow-lg shadow-cyan-950/20 transition hover:bg-cyan-800 dark:hover:bg-white"
             >
-              <motion.button
-                whileHover={{ y: -3, scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-cyan-200 px-7 py-4 text-sm font-bold text-[#071923] shadow-lg shadow-cyan-950/20 transition hover:bg-white sm:w-auto"
-              >
-                My CV <FaPaperPlane />
-              </motion.button>
-            </Link>
+              My CV <FaPaperPlane />
+            </motion.a>
           </motion.div>
         </div>
 
@@ -106,22 +106,24 @@ const Hero = () => {
             className="relative"
           >
             <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-cyan-300/35 via-teal-400/15 to-blue-500/20 blur-2xl" />
-            <div className="absolute -right-3 -top-3 h-24 w-24 rounded-full border border-cyan-300/20 bg-cyan-300/10 backdrop-blur-xl" />
-            <div className="absolute -bottom-4 -left-4 h-20 w-20 rounded-2xl border border-teal-300/15 bg-[#214d65]/40 backdrop-blur-xl" />
+            <div className="absolute -right-3 -top-3 h-24 w-24 rounded-full border border-cyan-700/20 dark:border-cyan-300/20 bg-cyan-100/70 dark:bg-cyan-300/10 backdrop-blur-xl" />
+            <div className="absolute -bottom-4 -left-4 h-20 w-20 rounded-2xl border border-teal-700/15 dark:border-teal-300/15 bg-cyan-50 dark:bg-[#214d65]/40 backdrop-blur-xl" />
 
-            <div className="relative rounded-[2rem] border border-cyan-300/25 bg-white/[0.04] p-3 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl">
-              <div className="overflow-hidden rounded-[1.4rem] border border-white/10">
-                <img
+            <div className="relative rounded-[2rem] border border-cyan-700/20 dark:border-cyan-300/25 bg-white/80 dark:bg-white/[0.04] p-3 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl">
+              <div className="rounded-[1.4rem] border border-slate-200 dark:border-white/10">
+                <PixelPortrait
                   src={profilePhoto}
                   alt={profile.name}
-                  className="aspect-[4/5] w-full max-w-[320px] object-cover object-top sm:max-w-[360px] lg:max-w-[400px]"
+                  start={splashDone}
+                  className="aspect-[4/5] h-auto w-full max-w-[320px] rounded-[1.4rem] object-cover sm:max-w-[360px] lg:max-w-[400px]"
                 />
               </div>
 
-              <div className="absolute inset-3 rounded-[1.4rem] bg-gradient-to-t from-[#071923]/55 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-[#071923]/55 px-4 py-3 text-left backdrop-blur-md">
+              <div className="absolute inset-3 rounded-[1.4rem] bg-gradient-to-t from-transparent dark:from-[#071923]/55 via-transparent to-transparent pointer-events-none" />
+              <div className="pointer-events-none absolute bottom-6 left-6 right-6 z-20 rounded-2xl border border-white/10 bg-[#071923]/75 dark:bg-[#071923]/55 px-4 py-3 text-left backdrop-blur-md">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{profile.location}</p>
                 <p className="mt-1 font-poppins text-lg font-bold text-white">{profile.role}</p>
+                <p className="text-sm font-semibold text-cyan-100/80">{profile.specialty}</p>
               </div>
             </div>
           </motion.div>
@@ -141,7 +143,7 @@ const Hero = () => {
               rel="noopener noreferrer"
               whileHover={{ y: -3, scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
-              className={`grid h-11 w-11 place-items-center rounded-xl border border-cyan-300/20 bg-white/5 text-xl backdrop-blur transition hover:border-cyan-300/40 hover:bg-cyan-300/15 ${item.tone}`}
+              className={`grid h-11 w-11 place-items-center rounded-xl border border-cyan-700/20 dark:border-cyan-300/20 bg-white/5 text-xl backdrop-blur transition hover:border-cyan-300/40 hover:bg-cyan-300/15 ${item.tone}`}
               aria-label={item.label}
             >
               <item.icon />

@@ -19,7 +19,7 @@ const Footer = () => {
           <div>
             <h2 className="font-poppins text-2xl font-bold">{profile.name}</h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
-              Frontend-focused full stack developer building React, Laravel, WordPress, and mobile-friendly products.
+              {profile.role} building SaaS platforms with Laravel and React, and AI automation with n8n.
             </p>
             <p className="mt-3 text-sm text-slate-500">Copyright {year} {profile.name}. All rights reserved.</p>
           </div>

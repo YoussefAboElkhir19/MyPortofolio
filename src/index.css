@@ -62,12 +62,26 @@ body.dark {
   align-items: center;
   overflow: hidden;
   background:
+    radial-gradient(circle at 15% 12%, rgba(51, 167, 177, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 16%, rgba(125, 190, 220, 0.22), transparent 30%),
+    linear-gradient(180deg, #f0f9fb 0%, #f8fafc 100%);
+}
+
+.portfolio-page-alt {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(51, 167, 177, 0.16), transparent 30%),
+    radial-gradient(circle at 18% 78%, rgba(125, 190, 220, 0.2), transparent 34%),
+    linear-gradient(180deg, #f8fafc 0%, #eef7fa 100%);
+}
+
+.dark .portfolio-page {
+  background:
     radial-gradient(circle at 15% 12%, rgba(51, 167, 177, 0.16), transparent 28%),
     radial-gradient(circle at 85% 16%, rgba(33, 77, 101, 0.42), transparent 30%),
     linear-gradient(180deg, #071923 0%, #06131c 100%);
 }
 
-.portfolio-page-alt {
+.dark .portfolio-page-alt {
   background:
     radial-gradient(circle at 80% 20%, rgba(51, 167, 177, 0.13), transparent 30%),
     radial-gradient(circle at 18% 78%, rgba(33, 77, 101, 0.42), transparent 34%),

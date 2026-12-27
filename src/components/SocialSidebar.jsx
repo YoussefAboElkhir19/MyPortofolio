@@ -3,9 +3,9 @@ import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { profile } from '../data/portfolio';
 
 const socialLinks = [
-  { label: 'LinkedIn', href: profile.linkedIn, icon: FaLinkedin, tone: 'text-blue-400' },
-  { label: 'GitHub', href: profile.github, icon: FaGithub, tone: 'text-slate-300' },
-  { label: 'WhatsApp', href: profile.whatsapp, icon: FaWhatsapp, tone: 'text-emerald-400' },
+  { label: 'LinkedIn', href: profile.linkedIn, icon: FaLinkedin, tone: 'text-blue-600 dark:text-blue-400' },
+  { label: 'GitHub', href: profile.github, icon: FaGithub, tone: 'text-slate-600 dark:text-slate-300' },
+  { label: 'WhatsApp', href: profile.whatsapp, icon: FaWhatsapp, tone: 'text-emerald-600 dark:text-emerald-400' },
 ];
 
 const SocialSidebar = () => {
@@ -19,7 +19,7 @@ const SocialSidebar = () => {
           rel="noopener noreferrer"
           whileHover={{ x: 5, scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
-          className={`grid h-11 w-11 place-items-center rounded-md border border-white/10 bg-white/10 text-xl shadow-lg shadow-black/20 backdrop-blur-md ${item.tone}`}
+          className={`grid h-11 w-11 place-items-center rounded-md border border-slate-200 dark:border-white/10 bg-white dark:bg-white/10 text-xl shadow-lg shadow-slate-400/20 dark:shadow-black/20 backdrop-blur-md ${item.tone}`}
           aria-label={item.label}
         >
           <item.icon />

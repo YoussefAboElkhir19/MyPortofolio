@@ -66,9 +66,9 @@ const Contact = () => {
                 href={item.href}
                 target={item.href.startsWith('http') ? '_blank' : undefined}
                 rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="group flex items-center gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/10 dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-cyan-300/40"
+                className="group flex items-center gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-cyan-600/40 hover:shadow-xl hover:shadow-cyan-900/15 dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-cyan-300/40"
               >
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-600 group-hover:text-white dark:bg-white/10 dark:text-cyan-200">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-cyan-100/70 text-cyan-800 transition group-hover:bg-cyan-700 group-hover:text-white dark:bg-white/10 dark:text-cyan-200">
                   <item.icon />
                 </div>
                 <div className="min-w-0">
@@ -96,7 +96,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleInputChange}
                   required
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/15 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
                   placeholder="Your name"
                 />
               </label>
@@ -108,7 +108,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/15 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
                   placeholder="you@example.com"
                 />
               </label>
@@ -122,7 +122,7 @@ const Contact = () => {
                 onChange={handleInputChange}
                 required
                 rows={7}
-                className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-slate-900 outline-none transition focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/15 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
                 placeholder="Tell me about your project, timeline, and goals."
               />
             </label>
@@ -132,7 +132,7 @@ const Contact = () => {
               disabled={isSubmitting}
               whileHover={{ scale: 1.01, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-500 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-700 to-teal-700 dark:from-blue-600 dark:to-teal-500 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Sending...' : 'Send Message'} <FaPaperPlane />
             </motion.button>

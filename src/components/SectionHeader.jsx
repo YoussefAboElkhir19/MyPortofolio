@@ -19,7 +19,7 @@ const SectionHeader = ({ eyebrow, title, accent, description, align = 'center' }
       <h2 className="font-poppins text-3xl font-bold leading-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
         {title}{' '}
         {accent && (
-          <span className="bg-gradient-to-r from-cyan-500 via-teal-400 to-blue-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-700 via-teal-600 to-blue-600 dark:from-cyan-500 dark:via-teal-400 dark:to-blue-400 bg-clip-text text-transparent">
             {accent}
           </span>
         )}
